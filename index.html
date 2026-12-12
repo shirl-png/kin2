@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Mirror</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Face detection library -->
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <header>
+    <div class="logo">MOOD MIRROR<span>®</span></div>
+    <div class="header-right">AN EXPERIMENT IN EMOTION</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">01 / YOUR DIGITAL REFLECTION</p>
+      <h1>How are you<br><span>feeling today?</span></h1>
+      <p class="description">
+        Look into the mirror. Your expressions become a living
+        composition of symbols, colors, and emotions.
+      </p>
+    </section>
+
+    <section class="mirror">
+      <div class="mirror-top">
+        <span>LIVE INPUT / CAMERA 01</span>
+        <span id="cameraStatus">● CAMERA OFFLINE</span>
+      </div>
+
+      <div class="ascii-container">
+        <video id="video" autoplay muted playsinline></video>
+        <pre id="ascii">YOUR REFLECTION
+WILL APPEAR HERE
+        </pre>
+      </div>
+
+      <div class="mirror-bottom">
+        <span>LIVE ASCII OUTPUT</span>
+        <span id="emotion">AWAITING INPUT...</span>
+      </div>
+    </section>
+
+    <section class="emotion-section">
+      <div>
+        <p class="eyebrow">02 / EMOTION DETECTED</p>
+        <h2 id="emotionTitle">---</h2>
+        <p id="emotionDescription">
+          Turn on your camera to discover your reflection.
+        </p>
+      </div>
+
+      <div class="confidence">
+        <span>EXPRESSION CONFIDENCE</span>
+        <div class="confidence-track">
+          <div id="confidenceBar"></div>
+        </div>
+        <span id="confidenceValue">0%</span>
+      </div>
+    </section>
+
+    <section class="emotion-key">
+      <p class="eyebrow">03 / THE EMOTION INDEX</p>
+
+      <div class="emotion-list">
+        <div class="emotion-item happy">
+          <span>☺ ✳ ✦</span>
+          <p>HAPPY</p>
+        </div>
+        <div class="emotion-item sad">
+          <span>☂ ∙ ≋</span>
+          <p>SAD</p>
+        </div>
+        <div class="emotion-item angry">
+          <span>✹ × !</span>
+          <p>ANGRY</p>
+        </div>
+        <div class="emotion-item surprised">
+          <span>◉ ! ✧</span>
+          <p>SURPRISED</p>
+        </div>
+        <div class="emotion-item fearful">
+          <span>◇ ∴ ◌</span>
+          <p>FEARFUL</p>
+        </div>
+        <div class="emotion-item disgusted">
+          <span>≋ ✿ ⊗</span>
+          <p>DISGUSTED</p>
+        </div>
+        <div class="emotion-item neutral">
+          <span>▪ · ▫</span>
+          <p>NEUTRAL</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <button id="startButton">START MIRROR ↗</button>
+      <button id="stopButton" disabled>STOP CAMERA</button>
+    </div>
+
+    <footer>
+      <span>MOOD MIRROR / 2026</span>
+      <span>LOOK CLOSER. FEEL DIFFERENT.</span>
+    </footer>
+  </main>
+
+  <canvas id="canvas"></canvas>
+</body>
+</html>
